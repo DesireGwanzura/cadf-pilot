@@ -21,7 +21,7 @@ struct Record: Identifiable {
 }
 
 @MainActor final class Workspace: ObservableObject {
-    @Published var endpoint = UserDefaults.standard.string(forKey: "endpoint") ?? "http://127.0.0.1:8765"
+    @Published var endpoint = UserDefaults.standard.string(forKey: "endpoint") ?? Bundle.main.object(forInfoDictionaryKey: "CADFDefaultEndpoint") as? String ?? "http://127.0.0.1:8765"
     @Published var snapshot: [String: Any] = [:]
     @Published var error = ""
     @Published var connected = false
@@ -30,6 +30,24 @@ struct Record: Identifiable {
     @Published var drafts: [String: String] = [:]
     @Published var sending = false
     var backend: Process?
+    init() {
+        let support = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/CADF")
+        let setup = support.appendingPathComponent("connection.json")
+        if let data = try? Data(contentsOf: setup),
+           let configuration = (try? JSONSerialization.jsonObject(with: data)) as? [String: String],
+           let origin = configuration["origin"], origin.hasPrefix("https://"),
+           let value = try? String(contentsOf: support.appendingPathComponent("workspace-access-key"), encoding: .utf8),
+           value.trimmingCharacters(in: .whitespacesAndNewlines).count >= 40 {
+            endpoint = origin
+            UserDefaults.standard.set(endpoint, forKey: "endpoint")
+            if readKey(endpoint).isEmpty { saveKey(value.trimmingCharacters(in: .whitespacesAndNewlines), endpoint) }
+        }
+    }
+    func copyAccessKey() {
+        guard !key.isEmpty else { return }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(key, forType: .string)
+    }
     var key: String { readKey(endpoint) }
     var store: [String: Any] { snapshot["projects"] as? [String: Any] ?? [:] }
     var projects: [Record] { records(store["projects"]) }
@@ -131,6 +149,7 @@ struct Record: Identifiable {
 
 struct WorkspaceView: View {
     @EnvironmentObject var model: Workspace
+    @StateObject var updates = AppUpdates()
     @LocalState<String?> var section: String? = "Overview"
     @LocalState<String> var search = ""
     @LocalState<Bool> var connection = false
@@ -143,6 +162,14 @@ struct WorkspaceView: View {
                 Section("Workspace") {
                     Label(model.connected ? "Connected" : "Offline", systemImage: model.connected ? "checkmark.icloud" : "icloud.slash").foregroundStyle(model.connected ? .green : .secondary)
                     Button("Connection settings", systemImage: "gear") { connection = true }
+                    Button(updates.ready == nil ? "Check for updates" : "Install update & restart", systemImage: "arrow.down.circle") {
+                        if updates.ready != nil {
+                            if model.drafts.values.contains(where: { !$0.isEmpty }) { model.error = "Send or clear conversation drafts before restarting." }
+                            else { updates.install() }
+                        } else { Task { await updates.check() } }
+                    }.disabled(updates.checking)
+                    if !updates.status.isEmpty { Text(updates.status).font(.caption).foregroundStyle(.secondary) }
+                    Button("Copy sign-in key", systemImage: "key") { model.copyAccessKey() }.disabled(model.key.isEmpty)
                     Button("Open full web workspace", systemImage: "safari") { if let url = URL(string: model.endpoint) { NSWorkspace.shared.open(url) } }
                 }
             }.navigationSplitViewColumnWidth(min: 180, ideal: 220)
@@ -161,7 +188,7 @@ struct WorkspaceView: View {
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
             }.navigationTitle(section ?? "CADF").searchable(text: $search, prompt: "Search this view")
                 .toolbar { ToolbarItem { Button("Refresh", systemImage: "arrow.clockwise") { Task { await model.refresh() } } } }
-        }.tint(.purple).sheet(isPresented: $connection) { ConnectionView().environmentObject(model) }
+        }.tint(.purple).task { await updates.check() }.sheet(isPresented: $connection) { ConnectionView().environmentObject(model) }
     }
 }
 
