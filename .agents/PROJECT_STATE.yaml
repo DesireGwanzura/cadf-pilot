@@ -1,0 +1,16 @@
+{
+  "project": {
+    "id": "CADF-PILOT-01",
+    "phase": "BOOTSTRAP_REVIEW",
+    "coordinator": "human_owner"
+  },
+  "participants": {
+    "bootstrap_executor": "codex",
+    "requested_next": "gemini",
+    "external_presence": "not verified"
+  },
+  "current_goal": "Review bootstrap, then release independent discovery tasks",
+  "review_gate": "Both research submissions must be frozen before reciprocal research review",
+  "remote": "not configured",
+  "last_updated": "2026-10-14T13:19:08.158203+00:00"
+}

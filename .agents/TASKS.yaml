@@ -1,0 +1,75 @@
+{
+  "tasks": [
+    {
+      "id": "SETUP-001",
+      "title": "Review bootstrap",
+      "owner": "gemini",
+      "reviewer": "human_owner",
+      "status": "READY",
+      "dependencies": [],
+      "deliverables": [
+        "docs/reviews/gemini-bootstrap.md"
+      ],
+      "acceptance_criteria": [
+        "Run checker",
+        "Report concrete findings without claiming unseen capabilities"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "BA-001",
+      "title": "Independent discovery: ChatGPT",
+      "owner": "chatgpt",
+      "reviewer": "gemini",
+      "status": "READY",
+      "dependencies": [
+        "SETUP-001"
+      ],
+      "deliverables": [
+        "docs/research/independent/chatgpt/01_zero_budget_automation.md"
+      ],
+      "acceptance_criteria": [
+        "Use shared brief and report template",
+        "Declare exposure and cite capability evidence"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "BA-002",
+      "title": "Independent discovery: Gemini",
+      "owner": "gemini",
+      "reviewer": "chatgpt",
+      "status": "READY",
+      "dependencies": [
+        "SETUP-001"
+      ],
+      "deliverables": [
+        "docs/research/independent/gemini/01_zero_budget_automation.md"
+      ],
+      "acceptance_criteria": [
+        "Use shared brief and report template",
+        "Declare exposure and cite capability evidence"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "BA-003",
+      "title": "Consolidate and prepare engineering backlog",
+      "owner": "chatgpt",
+      "reviewer": "human_owner",
+      "status": "READY",
+      "dependencies": [
+        "BA-001",
+        "BA-002"
+      ],
+      "deliverables": [
+        "docs/research/consolidated/baseline_architecture.md"
+      ],
+      "acceptance_criteria": [
+        "Record Gemini review and disagreements",
+        "Define bounded engineering tasks with checks"
+      ],
+      "evidence": []
+    }
+  ]
+}
