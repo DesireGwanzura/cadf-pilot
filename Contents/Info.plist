@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADFCommit</key>
+	<string>bae10cf766052d979ca6bb6a20597dbd3937b24b</string>
+	<key>CADFDefaultEndpoint</key>
+	<string>https://cadf-13-60-234-236.sslip.io</string>
+	<key>CADFUpdatePublicKey</key>
+	<string>ceSOl9XSZEtm60oHr0F+uZmSpq/dOriLSMMQSxc7m5s=</string>
+	<key>CADFWorkspacePath</key>
+	<string>/Users/sire/Documents/Codex/2026-10-16/referenced-chatgpt-conversation-this-is-an/work/cadf-pilot/cadf-pilot</string>
+	<key>CFBundleDisplayName</key>
+	<string>CADF</string>
+	<key>CFBundleExecutable</key>
+	<string>CADF</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.cadf.workspace</string>
+	<key>CFBundleName</key>
+	<string>CADF</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.3.0</string>
+	<key>CFBundleVersion</key>
+	<string>3</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>

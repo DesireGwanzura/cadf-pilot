@@ -1,0 +1,18 @@
+# Auto-generated safety .gitignore
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+dist/
+build/
+target/
+.gradle/
+.netlify/
+__pycache__/
+.venv/
+venv/
+bin/
+obj/
+.idea/
